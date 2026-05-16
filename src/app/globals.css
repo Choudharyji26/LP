@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0C0C0A;
+  --color-ink-2: #1A1A16;
+  --color-ink-3: #252520;
+  --color-ink-4: #333330;
+  --color-cream: #F4EFE6;
+  --color-cream-2: #E8E3DA;
+  --color-cream-3: #B8B4AC;
+  --color-muted: #6B6860;
+  --color-amber: #E8A020;
+  --color-amber-light: #F5C060;
+  --color-amber-dim: rgba(232,160,32,0.12);
+  --color-lime: #C8F04A;
+  --color-lime-dim: rgba(200,240,74,0.10);
+  --color-border-subtle: rgba(244,239,230,0.08);
+  --color-border-mid: rgba(244,239,230,0.14);
+  --color-border-strong: rgba(244,239,230,0.22);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+}
+
+@layer utilities {
+  .transition-fast {
+    transition-duration: 160ms;
+    transition-timing-function: ease;
+  }
+  .transition-base {
+    transition-duration: 260ms;
+    transition-timing-function: ease;
+  }
+  .transition-slow {
+    transition-duration: 420ms;
+    transition-timing-function: ease-out;
+  }
+  .transition-long {
+    transition-duration: 800ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+@theme {
+  --animate-blink: blink 1.2s step-end infinite;
+  --animate-fade-in: fadeIn 0.1s ease-out forwards;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
